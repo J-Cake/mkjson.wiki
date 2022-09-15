@@ -69,7 +69,29 @@ pnpm exec esbuild ./plugins/test.ts --outfile=build/plugin_test.js --bundle --so
 
 ## Loading plugins
 
-Currently, there's no convenient way to load plugins. Plugins are loaded from `mkjson`'s package.json. You can open it from inside your `node_modules` directory, by placing a path to your build output. 
+A plugin is loaded in one of two ways; By specifying explicitly to load it, or by loading it as a _default plugin_. By specifying the `--load-plugin` option upon `mkjson`'s invocation, the plugin is loaded and ready to be used. 
+
+```bash
+mkjson --load-plugin <Your Project>/build/plugin_test.js
+```
+
+Do note that the order in which the flags are specified matters. Plugins and makefiles are loaded in the order in which they are specified. Meaning if you load the `http` plugin **after** specifying a makefile which depends on it, you'll receive errors:
+
+```json5
+{
+  targest: {
+    'http://localhost:1920/file1.js': {
+      // ...
+    }
+  }
+}
+```
+```bash
+mkjson -m makefile.json5 --load-plugin http.js http://localhost:1920/file1.js
+Invalid scheme http:
+```
+
+A default plugins is loaded from `mkjson`'s package.json. You can open it from inside your `node_modules` directory, by placing a path to your build output. 
 
 ```json5
 {
