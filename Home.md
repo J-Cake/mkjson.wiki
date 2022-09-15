@@ -20,6 +20,7 @@ $ mkjson [options] [...artifacts]
 Options:
   -m, --makefile <Path>                        Location of the makefile
   --log-level    <err, info, verbose, debug>   Specifies how the level of output
+  --load-plugin  <Path>                        Loads a plugin
   -B -f --force                                Run the build step regardless of circumstances
 ```
 
