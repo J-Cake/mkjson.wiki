@@ -78,7 +78,9 @@ alias mkjson=$(pnpm exec which mkjson)
 ```
 and use it anywhere in the shell session. 
 
-To use it globally, add the alias to your `.bashrc` file or link the `#/build/run.js` file into your local bin directory:
+To use it globally, add the alias to your `.bashrc` file.
+
+Alternatively, link the `#/build/run.js` file into your local bin directory:
 
 ```bash
 cd /opt/jcake/mkjson
@@ -103,6 +105,6 @@ pnpm build
 cd ../../../
 pnpm exec -p tsconfig.json
 pnpm build
-sudo ln -s build/run.js /usr/bin/mkjson
+sudo ln -sf build/run.js /usr/bin/mkjson
 ```
 
