@@ -105,6 +105,6 @@ pnpm build
 cd ../../../
 pnpm exec tsc -p tsconfig.json
 pnpm build
-sudo ln -f build/run.js /usr/bin/mkjson
+echo alias mkjson=/opt/$USER/mkjson/node_modules/.bin/mkjson >> ~/.bash_aliases
 ```
 
