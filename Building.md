@@ -93,7 +93,7 @@ You can test your build with `mkjson -v`. If all goes well, you'll get the versi
 
 ```bash
 git clone https://github.com/J-Cake/mkjson /opt/$USER/mkjson
-cd /opt/$(USER)/mkjson
+cd /opt/$USER/mkjson
 pnpm install
 cd test
 pnpm install
