@@ -82,7 +82,7 @@ To use it globally, add the alias to your `.bashrc` file or link the `#/build/ru
 
 ```bash
 cd /opt/jcake/mkjson
-sudo ln -sf build/run.js /usr/bin
+sudo ln -sf build/run.js /usr/bin/mkjson
 ```
 
 You can test your build with `mkjson -v`. If all goes well, you'll get the version number. 
@@ -103,6 +103,6 @@ pnpm build
 cd ../../../
 pnpm exec -p tsconfig.json
 pnpm build
-sudo ln -s build/run.js /usr/bin
+sudo ln -s build/run.js /usr/bin/mkjson
 ```
 
