@@ -95,16 +95,16 @@ You can test your build with `mkjson -v`. If all goes well, you'll get the versi
 git clone https://github.com/J-Cake/mkjson /opt/$USER/mkjson
 cd /opt/$USER/mkjson
 pnpm install
+pnpm link ./src/plugins/lsdir
 cd test
 pnpm install
-pnpm link ./src/plugins/lsdir
 cd ../src/plugins/lsdir
 pnpm install
 cargo update
 pnpm build
 cd ../../../
-pnpm exec -p tsconfig.json
+pnpm exec tsc -p tsconfig.json
 pnpm build
-sudo ln -sf build/run.js /usr/bin/mkjson
+sudo ln -f build/run.js /usr/bin/mkjson
 ```
 
