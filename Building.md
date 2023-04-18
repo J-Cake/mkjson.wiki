@@ -109,3 +109,28 @@ pnpm link ./build
 echo alias mkjson=$(pwd)/node_modules/.bin/mkjson >> ~/.bash_aliases
 ```
 
+## Building on Windows
+
+Building on Windows is still not stable yet, as Windows offers some nuances over Linux which mkjson wasn't written to handle, hence is not recommended. If however you need to, it is possible. 
+
+> **Note:** mkjson's buildprocess requires the privilege to create symbolic links. This is not granted to standard users by default for security reasons. If you find yourself needing to build mkjson as a standard user, you may either:
+> 1. Request from your administrator the temporary rights to do so (recommended)
+> 2. Use an administrator account (not recommended)
+> 3. Modify the build script to copy files rather than link them (instructions below) - not recommended as unexpected issues arise when invoking mkjson.
+
+### Granting permissions
+
+Permissions to create symlinks can be given from any administrator account.
+1. Run `secpol.msc` as administrator
+2. Navigate to `Local Policies\User Rights Assignment\Create symbolic`
+3. Add user
+4. Type in the username into the box below and click `search`.
+5. Once the user has been found, click okay, and close all remaining prompts. 
+
+> **Note:** This permission is only required during mkjson builds, and should be disabled completely once finished. 
+
+### Building
+
+mkjson will build the same way it does on Linux, `npm build`. Be sure that the configured shell in npm is set to `cmd.exe` (powershell doesn't work yet).
+
+mkjson can be build using cygwin, by setting the `ComSpec` environment variable to `C:\cygwin64\bin\bash.exe` (or the corresponding path to bash, or desired shell). The build script should automatically detect this and build accordingly.
