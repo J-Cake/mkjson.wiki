@@ -121,13 +121,20 @@ Building on Windows is still not stable yet, as Windows offers some nuances over
 ### Granting permissions
 
 Permissions to create symlinks can be given from any administrator account.
-1. Run `secpol.msc` as administrator
-2. Navigate to `Local Policies\User Rights Assignment\Create symbolic`
-3. Add user
+1. Run `secpol.msc` as administrator.
+2. Navigate to `Local Policies\User Rights Assignment\Create symbolic`.
+3. Add user.
 4. Type in the username into the box below and click `search`.
 5. Once the user has been found, click okay, and close all remaining prompts. 
+6. Log out the user or restart the machine.
 
 > **Note:** This permission is only required during mkjson builds, and should be disabled completely once finished. 
+
+### Modifying the build script if necessary
+
+The build script creates symbolic links between files which are used during development and production and should not change between deployments. The files are linked in case a change is made to one, and the build system doesn't adequately reflect this. However, if taken care of properly, this can be replaced with a simple copy operation. 
+
+There are a total of 4 calls to `mklink`. These need to be replaced with the corresponding calls to `copy` or `xcopy`.
 
 ### Building
 
